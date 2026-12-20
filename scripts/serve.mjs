@@ -44,9 +44,9 @@ app.use('/api', (req, res) => {
   const origin = siteOrigin || `http://${req.get('host')}`;
   const ingressIp = onRender ? req.get('cf-connecting-ip') || '' : '';
   const headers = Object.fromEntries(requestHeaders.map((name) => [name, req.get(name)]).filter(([, value]) => value !== undefined));
-  headers.host = new URL(origin).host;
-  headers['x-forwarded-for'] = isIP(ingressIp) ? ingressIp : req.socket.remoteAddress;
+  headers.host = gatewayToken ? backend.host : new URL(origin).host;
   if (gatewayToken) {
+    headers['x-hikka-client-ip'] = isIP(ingressIp) ? ingressIp : req.socket.remoteAddress;
     headers['x-hikka-gateway-token'] = gatewayToken;
     headers['x-hikka-public-origin'] = origin;
   }
@@ -59,7 +59,7 @@ app.use('/api', (req, res) => {
     reply.pipe(res);
   });
 
-  upstream.setTimeout(15_000, () => upstream.destroy(new Error('API response timed out')));
+  upstream.setTimeout(onRender ? 90_000 : 15_000, () => upstream.destroy(new Error('API response timed out')));
   upstream.on('error', () => {
     if (res.headersSent) res.destroy();
     else res.set('Cache-Control', 'no-store').status(502).json({ error: 'Could not connect. Please try again.' });

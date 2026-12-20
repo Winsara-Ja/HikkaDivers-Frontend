@@ -17,7 +17,7 @@ The static output is in `dist/`, including the images and any other assets neede
 
 Run the [Express backend](https://github.com/Winsara-Ja/HikkaDivers-Backend) on port 4175, then run `npm start` here and open [the local preview](http://127.0.0.1:4174/). The frontend host serves the React build and forwards `/api/*` to the backend so booking and staff session cookies use the same browser origin. Set `BACKEND_URL` to use a different local backend.
 
-For Render, the [backend repository’s Blueprint](https://github.com/Winsara-Ja/HikkaDivers-Backend/blob/main/render.yaml) configures both services. The frontend uses `BACKEND_HOSTPORT` and `GATEWAY_TOKEN` to reach the private API. Render supplies its public hostname. Set `PUBLIC_ORIGIN` to your HTTPS custom domain when you are ready to point the domain at Render.
+For Render, the [backend repository’s Blueprint](https://github.com/Winsara-Ja/HikkaDivers-Backend/blob/main/render.yaml) configures both services. The frontend uses `BACKEND_URL` and a server-only `GATEWAY_TOKEN` to forward requests over HTTPS. Render supplies its public hostname. Set `PUBLIC_ORIGIN` to your HTTPS custom domain when you are ready to point the domain at Render.
 
 ## Edit and check
 
