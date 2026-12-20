@@ -15,9 +15,9 @@ The static output is in `dist/`, including the images and any other assets neede
 
 ## Serve the site
 
-Serve `dist/` at the website root. Configure the host to serve `index.html` for frontend routes such as `/packages`, `/booking`, and `/admin`.
+Run the [Express backend](https://github.com/Winsara-Ja/HikkaDivers-Backend) on port 4175, then run `npm start` here and open [the local preview](http://127.0.0.1:4174/). The frontend host serves the React build and forwards `/api/*` to the backend so booking and staff session cookies use the same browser origin. Set `BACKEND_URL` to use a different local backend.
 
-Route `/api/*` to the Hikka Divers Express backend on the same public origin before applying the frontend fallback. The booking form and admin screens use the backend for submissions and session cookies. See the [full-stack project](https://github.com/Winsara-Ja/hikka-divers-site) for backend setup.
+For Render, the [backend repository’s Blueprint](https://github.com/Winsara-Ja/HikkaDivers-Backend/blob/main/render.yaml) configures both services. The frontend uses `BACKEND_HOSTPORT` and `GATEWAY_TOKEN` to reach the private API. Render supplies its public hostname. Set `PUBLIC_ORIGIN` to your HTTPS custom domain when you are ready to point the domain at Render.
 
 ## Edit and check
 

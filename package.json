@@ -4,17 +4,20 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=24"
+    "node": ">=24 <25"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
     "check:site": "node scripts/check-site.cjs",
-    "check:languages": "node scripts/check-language.cjs"
+    "check:languages": "node scripts/check-language.cjs",
+    "start": "node --env-file-if-exists=.env scripts/serve.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "react-router-dom": "^7.9.0"
+    "react-router-dom": "^7.9.0",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0"
   },
   "devDependencies": {
     "playwright-core": "^1.56.0",
